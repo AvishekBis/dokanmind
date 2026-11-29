@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #6d4ae0;
+  --color-brand-dark: #5333c4;
+  --color-brand-soft: #efeafe;
+  --color-accent: #d63c6b;
+  --color-accent-soft: #fde9f0;
+  --color-ink: #221c3a;
+  --color-muted: #6b6585;
+  --color-line: #e7e2f6;
+  --color-paper: #f7f5fe;
+  --font-sans: var(--font-bn), var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  color: var(--color-ink);
+  background:
+    radial-gradient(1200px 600px at 100% -10%, #e9e1ff 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, #fbe4f1 0%, transparent 55%),
+    #f7f5fe;
+  background-attachment: fixed;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white/90 p-4 shadow-[0_1px_2px_rgb(76_52_160/0.04),0_8px_24px_-12px_rgb(76_52_160/0.18)] backdrop-blur;
+}
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium text-white shadow-md shadow-brand/25 transition active:scale-[0.98] disabled:opacity-50 bg-linear-to-r from-brand to-[#8b5cf6] hover:brightness-110;
+}
+@utility btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium text-white shadow-md shadow-accent/25 transition active:scale-[0.98] disabled:opacity-50 bg-linear-to-r from-accent to-[#e9609a] hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium transition active:scale-[0.98] disabled:opacity-50 border border-line bg-white text-ink hover:border-brand/40 hover:bg-brand-soft;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+@utility hero-grad {
+  background: linear-gradient(135deg, #5b3fd6 0%, #7c5cf0 55%, #b06ae8 100%);
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(214 60 107 / 0.5); }
+  100% { box-shadow: 0 0 0 26px rgb(214 60 107 / 0); }
+}
+.recording {
+  animation: pulse-ring 1.2s ease-out infinite;
+}
+
+/* Laptop and desktop: everything (text, tabs, spacing) a step larger. */
+@media (min-width: 1024px) {
+  html { font-size: 18px; }
+}
+/* Large monitors (1600px+): scale everything up again so the page fills the screen. */
+@media (min-width: 1600px) {
+  html { font-size: 20px; }
+}
+
+/* Printing a memo: only the memo sheet, on white. */
+@media print {
+  body { background: white; }
+  main { padding: 0 !important; }
+}
